@@ -1,0 +1,21 @@
+Project Todo :
+  Signup(회원가입) Form UI를 만들어주세요. 아래 기능이 포함되어있어야 합니다:
+    ☐ email input - 정규식(regExp) 적용
+    ☐ nickname input - 최소 3글자, 최대 15자, 특수문자는 `_`(under-bar) 만 가능
+    ☐ password input - 정규식(regExp) 적용(적당한 제한이 있는 것으로)
+    ☐ passwordConfirm input - 위 password 값과 일치여부 확인
+    ☐ '회원가입 완료' button
+      ☐ 위 input들의 모든 정규식을 만족하는 경우에만 button 활성화
+      ☐ button 활성화 된 상태에서 클릭했을 때 위 'email', 'nickname', 'password' 값을 console.log로 출력.
+     
+  Signin(로그인) Form UI를 만들어주세요. 아래 기능들을 포함하고 있어야 합니다. :
+    ☐ email input
+      - 정규식(regExp) 적용
+    ☐ password input
+      - 정규식(regExp) 적용(적당한 제한이 있는 것으로)
+    ☐ '로그인' button
+      - 버튼을 클릭하는 경우, email과 password를 console로 출력.
+      - 단, email과 password 중 하나라도 정규식을 만족하지 못하는 경우, 버튼 비활성화(= disabled)
+
+  위 각 폼의 input 기준으로 유효성 검사는 `blur` 혹은 `change` 시점 중에 선택해서 진행. :
+    ☐ 왜 해당 시점에 유효섬 검증을 진행했는지 이유 설명
