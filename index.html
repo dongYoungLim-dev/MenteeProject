@@ -2,47 +2,79 @@
 <html lang="ko">
   <head>
     <meta charset="UTF-8" />
+    <!-- TODO 찾아보기 viewport  -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
     <title>Signup Form</title>
   </head>
   <body>
-    <section class="form-wrap">
-      <form id="sign-up">
-        <div class="form-item">
-          <label for="form-email">Email</label>
-          <input
-            type="text"
-            id="form-email"
-            placeholder="email을 입력해주세요."
-            value="hi"
-          />
-        </div>
-        <div class="form-item">
-          <label for="form-nicname">Nicname</label>
-          <input
-            type="text"
-            id="form-nicname"
-            placeholder="nicname 을 입력해주세요"
-          />
-        </div>
-        <div class="form-item">
-          <label for="form-password">Password</label>
-          <input
-            type="text"
-            id="form-password"
-            placeholder="비밀번호를 입력해주세요"
-          />
-        </div>
-        <div class="form-item">
-          <label for="form-password-check">Password Check</label>
-          <input
-            type="text"
-            id="form-password-check"
-            placeholder="비밀번호를 다시한번 입력해주세요."
-          />
-        </div>
-        <button id="submitBtn">회원가입</button>
-      </form>
+    <section class="wrapper">
+      <section class="form-wrap">
+        <form id="sign-up">
+          <div class="form-item">
+            <label for="form-email">Email</label>
+            <input
+              type="text"
+              data-rule="/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/"
+              id="form-email"
+              placeholder="email을 입력해주세요."
+            />
+            <p class="message-txt"></p>
+          </div>
+          <div class="form-item">
+            <label for="form-nicname">Nicname</label>
+            <input
+              type="text"
+              id="form-nicname"
+              placeholder="nicname 을 입력해주세요"
+            />
+            <p class="message-txt"></p>
+          </div>
+          <div class="form-item">
+            <label for="form-password">Password</label>
+            <input
+              type="password"
+              id="form-password"
+              placeholder="비밀번호를 입력해주세요"
+            />
+            <p class="message-txt"></p>
+          </div>
+          <div class="form-item">
+            <label for="form-password-check">Password Check</label>
+            <input
+              type="password"
+              id="form-password-check"
+              placeholder="비밀번호를 다시한번 입력해주세요."
+            />
+            <p class="message-txt"></p>
+          </div>
+          <button class="btn" id="submitBtn">회원가입</button>
+        </form>
+      </section>
+
+      <section class="form-signin">
+        <form id="sign-in">
+          <div class="form-item">
+            <label for="logi-id">ID(Email)</label>
+            <input
+              type="text"
+              id="logi-id"
+              placeholder="이메일을 입력해주세요."
+            />
+            <p class="message-txt"></p>
+          </div>
+          <div class="form-item">
+            <label for="logi-password">Password</label>
+            <input
+              type="password"
+              id="logi-password"
+              placeholder="비밀번호를 입력해주세요"
+            />
+            <p class="message-txt"></p>
+          </div>
+          <button class="btn" id="loginBtn">로그인</button>
+        </form>
+      </section>
     </section>
 
     <script src="./app.js" />
