@@ -1,3 +1,5 @@
+import { checkValue } from "./utils.js";
+
 const form = document.getElementById("sign-up");
 const formItem = document.querySelectorAll(".form-item");
 const formEmail = document.querySelector("#form-email");
@@ -13,12 +15,6 @@ let userPassword = "";
 let loginId = "";
 let loginPassword = "";
 
-let num = 1;
-num = 2;
-
-const num2 = 2;
-num2 = 3; // error 재 할당
-
 const formItemArr = [];
 formItem.forEach((item) => formItemArr.push(item));
 
@@ -30,8 +26,7 @@ const submitBtn = document.querySelector("#submitBtn"); // 회원가입 버튼
 const loginBtn = document.querySelector("#loginBtn"); // 로그인 버튼
 
 // 회원 가입 버튼 클릭시 실행 함수
-const submitFun = (e) => {
-  e.preventDefault();
+const submitFun = () => {
   userEmail = formEmail.value;
   userNicname = formNicname.value;
   userPassword = formPassword.value;
@@ -57,14 +52,12 @@ const regNiname = /^[a-zA-Z0-9_가-힣]{3,15}$/;
 const regPassword =
   /^(?=.*[a-z])(?=.*[A-Z])(?=.*[\d])(?=.*[@$!%^&*?])[a-zA-Z\d@$!%^&*?]{8,}$/;
 
-const addressFieldName = formEmail.getAttribute("id");
 // 입력 값 유효성 상태값 체크
 let checkValues = {
   email: false,
   nicname: false,
   password: false,
   passwordCheck: false,
-  [addressFieldName]: false,
 };
 
 let loginValueCheck = {
@@ -76,7 +69,6 @@ let loginValueCheck = {
  * 회원가입 버튼 활성화 여부 확인
  */
 function isBtnDisabled() {
-  console.log("실행");
   // if (
   //   checkValues.email &&
   //   checkValues.nicname &&
@@ -87,9 +79,11 @@ function isBtnDisabled() {
   // } else {
   //   submitBtn.disabled = true;
   // }
-  submitBtn.disabled = Object.keys(checkValues).every(
-    (key) => checkValues[key]
-  );
+  if (submitBtn !== null) {
+    submitBtn.disabled = Object.keys(checkValues).every(
+      (key) => checkValues[key]
+    );
+  }
 }
 
 // 로그인 버튼 활성화 여부
@@ -99,9 +93,11 @@ function isLoginBtnDidabled() {
   // } else {
   //   loginBtn.disabled = true;
   // }
-  loginBtn.disabled = Object.keys(loginValueCheck).every(
-    (key) => loginValueCheck[key]
-  );
+  if (loginBtn !== null) {
+    loginBtn.disabled = Object.keys(loginValueCheck).every(
+      (key) => loginValueCheck[key]
+    );
+  }
 }
 
 // 지금 이 함수는 유효성이 맞지 않을 경우 실행이 된다.
@@ -208,12 +204,21 @@ function valueCheck(target) {
 isBtnDisabled();
 isLoginBtnDidabled();
 
-formEmail.addEventListener("change", valueCheck);
-formNicname.addEventListener("change", valueCheck);
-formPassword.addEventListener("change", valueCheck);
-formPasswordCheck.addEventListener("change", valueCheck);
-signinEmail.addEventListener("change", valueCheck);
-signinPassword.addEventListener("change", valueCheck);
+formEmail?.addEventListener("change", valueCheck);
+formNicname?.addEventListener("change", valueCheck);
+formPassword?.addEventListener("change", valueCheck);
+formPasswordCheck?.addEventListener("change", valueCheck);
+// signinEmail?.addEventListener("change", valueCheck);
+// signinPassword?.addEventListener("change", valueCheck);
 
-submitBtn.addEventListener("click", submitFun);
-loginBtn.addEventListener("click", loginFun);
+signinEmail?.addEventListener("change", (e) => {
+  const result = checkValue(e);
+  console.log("email", result);
+});
+signinPassword?.addEventListener("change", (e) => {
+  const result = checkValue(e);
+  console.log("password", result);
+});
+
+submitBtn?.addEventListener("click", submitFun);
+loginBtn?.addEventListener("click", loginFun);

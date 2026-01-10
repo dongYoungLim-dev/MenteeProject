@@ -4,21 +4,16 @@
   padding: 0;
 }
 
-.wrapper {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  display: flex;
-  gap: 50px;
-}
-
 /* 회원가입 부분 */
 .form-wrap {
   border: 1px solid rgb(99, 99, 99);
   width: 500px;
   border-radius: 5px;
   padding: 20px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
 }
 .form-item {
   display: flex;
@@ -60,4 +55,8 @@
   padding: 20px;
   width: 400px;
   border-radius: 5px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
 }
