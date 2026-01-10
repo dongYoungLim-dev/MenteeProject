@@ -8,7 +8,7 @@
     <title>Signin page</title>
   </head>
   <body>
-    <section class="form-signin">
+    <section class="form-wrap">
       <div class="form-item">
         <label for="logi-id">ID(Email)</label>
         <input
@@ -16,6 +16,8 @@
           id="logi-id"
           placeholder="이메일을 입력해주세요."
           data-rule="email"
+          name="signin-id"
+          class="form-input"
         />
         <p class="message-txt"></p>
       </div>
@@ -26,11 +28,13 @@
           id="logi-password"
           placeholder="비밀번호를 입력해주세요"
           data-rule="password"
+          name="signin-pw"
+          class="form-input"
         />
         <p class="message-txt"></p>
       </div>
       <a href="/pages/signup.html">회원가입</a>
-      <button class="btn" id="loginBtn">로그인</button>
+      <button class="submitBtn" id="loginBtn">로그인</button>
     </section>
 
     <script type="module" src="./js/app.js" />

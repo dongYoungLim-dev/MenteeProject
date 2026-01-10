@@ -36,7 +36,7 @@
   font-size: 12px;
   color: red;
 }
-.btn {
+.submitBtn {
   background: rgb(60, 61, 64);
   color: #fff;
   width: 100%;
@@ -45,7 +45,7 @@
   border-radius: 5px;
   cursor: pointer;
 }
-.btn:disabled {
+.submitBtn:disabled {
   background: rgb(216, 216, 216);
 }
 
