@@ -1,4 +1,4 @@
-import { checkValue } from "./utils.js";
+import { checkValue, theSameValue } from "./utils.js";
 
 const formInput = document.querySelectorAll(".form-input");
 const submitBtn = document.querySelector(".submitBtn");
@@ -23,25 +23,45 @@ const checkHandler = (element) => {
   const rule = element.dataset.rule;
   const value = element.value;
   const name = element.name;
+  const messageSpace = element.parentElement.querySelector(".message-txt");
 
-  const result = checkValue(rule, value);
+  if (element.dataset.match) {
+    const targetValue = document.querySelector(
+      `[name=${element.dataset.match}]`
+    ).value;
+    const isSame = theSameValue(targetValue, value);
 
-  if (result.isRule) {
-    ruleState[`${name}`] = result.isRule;
-    element.parentElement.querySelector(".message-txt").innerText = "";
-    // return;
+    if (!isSame) {
+      ruleState[`${name}`] = isSame;
+      messageSpace.innerText = "입력하신 값과 일치 하지 않습니다.";
+    } else {
+      ruleState[`${name}`] = isSame;
+      messageSpace.innerText = "";
+    }
   } else {
-    ruleState[`${name}`] = result.isRule;
-    element.parentElement.querySelector(".message-txt").innerText =
-      result.message;
+    const result = checkValue(rule, value);
+
+    if (result.isRule) {
+      ruleState[`${name}`] = result.isRule;
+      messageSpace.innerText = "";
+      // return;
+    } else {
+      ruleState[`${name}`] = result.isRule;
+      messageSpace.innerText = result.message;
+    }
   }
+
   isBtnDisabled();
 };
-
-// signinEmail?.addEventListener("change", checkHandler);
 
 formWrap?.addEventListener("change", (e) => {
   if (e.target.matches("[data-rule]")) {
     checkHandler(e.target);
+  }
+});
+
+submitBtn?.addEventListener("click", () => {
+  for (let item of formInput.values()) {
+    console.log(`${item.name} = ${item.value}`);
   }
 });

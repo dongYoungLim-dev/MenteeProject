@@ -51,12 +51,14 @@
           id="form-password-check"
           placeholder="비밀번호를 다시한번 입력해주세요."
           data-rule="password"
+          data-match="signup-password"
           name="signup-password-check"
           class="form-input"
         />
         <p class="message-txt"></p>
       </div>
       <button class="submitBtn" id="submitBtn">회원가입</button>
+      <button class="closeBtn" onclick="history.back()">뒤로가기</button>
     </section>
     <script type="module" src="../js/app.js"></script>
   </body>
